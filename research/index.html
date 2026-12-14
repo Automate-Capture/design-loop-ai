@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Self-improving agent using visual feedback for automated design.">
+        <meta name="description" content="A loop that scores a web page's HTML for contrast, layout balance and accessibility, and edits a design spec by fixed rules.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#research-background-self-improving-design-agent-with-visual-feedback-loop" class="md-skip">
+        <a href="#research" class="md-skip">
           Skip to content
         </a>
       
@@ -650,10 +650,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-research-problem-addressed" class="md-nav__link">
+  <a href="#question" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Research Problem Addressed
+        Question
       
     </span>
   </a>
@@ -661,10 +661,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-related-work-and-existing-approaches" class="md-nav__link">
+  <a href="#what-the-code-is" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Related Work and Existing Approaches
+        What the code is
       
     </span>
   </a>
@@ -672,10 +672,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-advancement-of-the-field" class="md-nav__link">
+  <a href="#what-was-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Advancement of the Field
+        What was measured
       
     </span>
   </a>
@@ -683,10 +683,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
+  <a href="#what-was-not-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        References
+        What was not measured
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-ideas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related ideas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference
       
     </span>
   </a>
@@ -755,10 +777,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-research-problem-addressed" class="md-nav__link">
+  <a href="#question" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Research Problem Addressed
+        Question
       
     </span>
   </a>
@@ -766,10 +788,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-related-work-and-existing-approaches" class="md-nav__link">
+  <a href="#what-the-code-is" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Related Work and Existing Approaches
+        What the code is
       
     </span>
   </a>
@@ -777,10 +799,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-advancement-of-the-field" class="md-nav__link">
+  <a href="#what-was-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Advancement of the Field
+        What was measured
       
     </span>
   </a>
@@ -788,10 +810,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#references" class="md-nav__link">
+  <a href="#what-was-not-measured" class="md-nav__link">
     <span class="md-ellipsis">
       
-        References
+        What was not measured
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-ideas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related ideas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference
       
     </span>
   </a>
@@ -818,35 +862,56 @@
   
 
 
-<h1 id="research-background-self-improving-design-agent-with-visual-feedback-loop">Research Background: Self-Improving Design Agent with Visual Feedback Loop<a class="headerlink" href="#research-background-self-improving-design-agent-with-visual-feedback-loop" title="Permanent link">&para;</a></h1>
-<h2 id="1-research-problem-addressed">1. Research Problem Addressed<a class="headerlink" href="#1-research-problem-addressed" title="Permanent link">&para;</a></h2>
-<p>The current landscape of digital product design is characterized by a high degree of manual iteration, a bottleneck that significantly slows down the design-to-implementation lifecycle. While generative AI tools have made inroads into initial ideation and rapid prototyping (e.g., text-to-image, text-to-code), they primarily function as sophisticated assistants rather than autonomous agents capable of end-to-end, self-correcting design cycles.</p>
-<p>The core research problem addressed by DesignLoop AI is the <strong>lack of a closed-loop, autonomous system capable of iteratively refining a design artifact based on complex, multi-modal visual feedback.</strong> Existing generative models often require explicit, discrete prompts for each refinement step (e.g., "Change the color to blue," "Make the button larger"). This sequential prompting approach fails to capture the nuanced, holistic feedback inherent in the design process—such as aesthetic coherence, usability flow, or adherence to complex design system constraints—which typically requires a human designer's continuous, intuitive judgment.</p>
-<p>DesignLoop AI aims to bridge this gap by creating an agent that can:
-1. Generate an initial design based on high-level goals.
-2. Evaluate the output against a set of predefined or learned criteria (the "feedback loop").
-3. Automatically generate and execute modifications to improve the design quality without constant human intervention.</p>
-<h2 id="2-related-work-and-existing-approaches">2. Related Work and Existing Approaches<a class="headerlink" href="#2-related-work-and-existing-approaches" title="Permanent link">&para;</a></h2>
-<p>The field of AI-assisted design draws from several intersecting areas: Generative AI, Reinforcement Learning (RL), and Human-Computer Interaction (HCI).</p>
-<p><strong>Generative Design and Prototyping:</strong> Tools like Midjourney, DALL-E, and specialized platforms such as v0.dev and Figma AI represent the state-of-the-art in <em>initial</em> generation. These models excel at translating natural language into visual assets or code snippets. However, they are fundamentally <em>open-loop</em> systems; they produce an output and wait for the next prompt.</p>
-<p><strong>AI Agents and Autonomous Systems:</strong> Research in autonomous agents, particularly those leveraging Large Language Models (LLMs) for planning and execution (e.g., AutoGPT, BabyAGI), demonstrates capability in complex task decomposition. When applied to design, these agents can manage workflows (e.g., "Design a landing page for X"), but their feedback mechanisms are typically text-based (e.g., "The CTA is weak") and lack the necessary visual grounding to perform sophisticated visual edits.</p>
-<p><strong>Reinforcement Learning in Design:</strong> Early work in RL has explored optimizing design parameters (e.g., optimizing layout for click-through rates). However, these approaches often rely on quantifiable, discrete metrics (e.g., conversion rate, time-on-page) derived from simulated user data, rather than the subjective, high-dimensional visual feedback required for aesthetic and usability refinement in the design phase itself.</p>
-<p><strong>The Gap:</strong> Existing approaches are either highly creative but lack iterative control (Generative AI) or highly controlled but lack creative autonomy (Traditional RL). There is a significant gap in systems that can <em>visually</em> interpret the shortcomings of a design and <em>autonomously</em> apply complex, multi-step visual transformations to resolve those shortcomings.</p>
-<h2 id="3-advancement-of-the-field">3. Advancement of the Field<a class="headerlink" href="#3-advancement-of-the-field" title="Permanent link">&para;</a></h2>
-<p>DesignLoop AI advances the field by operationalizing a <strong>closed-loop, visual feedback mechanism</strong> within an autonomous design agent framework. This implementation moves beyond simple prompt-response cycles to establish a genuine iterative refinement process.</p>
-<p>Specifically, this work contributes by:</p>
+<h1 id="research">Research<a class="headerlink" href="#research" title="Permanent link">&para;</a></h1>
+<h2 id="question">Question<a class="headerlink" href="#question" title="Permanent link">&para;</a></h2>
+<p>Can a design be improved by a loop that measures the page and edits the design by rule? DesignLoop AI tests the smallest version of that: a spec of layout percentages and colours is rendered to HTML, scored for contrast, layout symmetry and accessibility, and edited by three fixed rules.</p>
+<h2 id="what-the-code-is">What the code is<a class="headerlink" href="#what-the-code-is" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Integrating Visual Grounding with Iterative Planning:</strong> Unlike text-only agents, DesignLoop AI uses visual representations (e.g., DOM structure, rendered UI) as the primary state space. The feedback mechanism is designed to interpret visual discrepancies (e.g., poor visual hierarchy, inconsistent spacing) and translate them into actionable, low-level design modifications.</li>
-<li><strong>Demonstrating Self-Correction in Design Space:</strong> The system demonstrates the capacity for self-correction—the ability to identify a deviation from a desired state and autonomously execute the necessary steps to move closer to that state, mimicking the cognitive loop of an experienced designer.</li>
-<li><strong>Architectural Blueprint for Autonomous Design:</strong> The resulting architecture provides a proof-of-concept blueprint for future research into fully autonomous creative systems, moving the paradigm from "AI as a tool" to "AI as a designer."</li>
+<li>The state is the HTML text of the page, not a screenshot. No image is read by the main loop.</li>
+<li>The "feedback" is five scoring functions in <code>metrics.py</code> (see the <a href="../reference/">API reference</a>).</li>
+<li>The "policy" is the set of fixed rules in <code>DesignAgent.think</code>. It does not learn, and it uses no reinforcement learning, language model or diffusion model.</li>
+<li>Rendering comes from <code>html_generator</code>, which is not in this repository (see <a href="../getting-started/installation/">Installation</a>).</li>
 </ul>
-<p>While the current implementation is a technically robust R&amp;D artifact demonstrating agent capability, its primary contribution lies in validating the <em>feasibility</em> of the closed-loop design paradigm, rather than achieving immediate commercial scalability.</p>
-<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
-<p>[1] Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., ... &amp; Bengio, Y. (2014). Generative Adversarial Nets. <em>Advances in Neural Information Processing Systems (NIPS)</em>.
-[2] Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement Learning: An Introduction</em> (2nd ed.). MIT Press.
-[3] OpenAI. (n.d.). <em>v0.dev Documentation</em>. Retrieved from [Specific URL for v0.dev/documentation] (Used to benchmark current text-to-UI capabilities).
-[4] Microsoft. (n.d.). <em>Figma AI Features Overview</em>. Retrieved from [Specific URL for Figma AI documentation] (Used to benchmark current integrated design assistance).
-[5] Yao, S., et al. (2023). <em>LLM-Powered Agents for Complex Task Execution</em>. Proceedings of the ACM Conference on Intelligent Systems. (Used to benchmark general agent planning capabilities).</p>
+<h2 id="what-was-measured">What was measured<a class="headerlink" href="#what-was-measured" title="Permanent link">&para;</a></h2>
+<p>One recorded run of 10 iterations, in <code>examples/metrics_history.json</code>, started from <code>examples/spec_initial.json</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Iteration 0</th>
+<th>Iteration 9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layout symmetry</td>
+<td>0.819</td>
+<td>0.916</td>
+</tr>
+<tr>
+<td>Average contrast ratio</td>
+<td>10.71</td>
+<td>18.39</td>
+</tr>
+<tr>
+<td>Accessibility score</td>
+<td>48</td>
+<td>48</td>
+</tr>
+</tbody>
+</table>
+<p>The accessibility score did not improve (it dipped to 45 in between). The starting contrast was already above the 4.5 threshold, so the rise in contrast does not mean a better page. Symmetry and contrast are proxies computed from the HTML text; no person or model judged the pages.</p>
+<h2 id="what-was-not-measured">What was not measured<a class="headerlink" href="#what-was-not-measured" title="Permanent link">&para;</a></h2>
+<ul>
+<li>No comparison with a random edit or a hand-tuned design.</li>
+<li>No second spec, no repeated runs with a recorded spread (the jitter is unseeded, so runs differ).</li>
+<li>No claim about visual quality, usability or generalisation to other pages.</li>
+<li>No visual feedback of any kind: nothing reads a rendered image.</li>
+</ul>
+<h2 id="related-ideas">Related ideas<a class="headerlink" href="#related-ideas" title="Permanent link">&para;</a></h2>
+<p>Generative tools such as text-to-image models and text-to-code assistants, and agent frameworks, are the context in which this experiment was written. This repository does not compare against any of them.</p>
+<h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
+<p>[1] Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville, A., &amp; Bengio, Y. (2014). Generative Adversarial Nets. <em>Advances in Neural Information Processing Systems 27</em>.</p>
 
 
 

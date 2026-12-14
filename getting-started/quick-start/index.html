@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Self-improving agent using visual feedback for automated design.">
+        <meta name="description" content="A loop that scores a web page's HTML for contrast, layout balance and accessibility, and edits a design spec by fixed rules.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#designloop-ai-quick-start-guide" class="md-skip">
+        <a href="#quick-start" class="md-skip">
           Skip to content
         </a>
       
@@ -566,10 +566,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
+  <a href="#project-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prerequisites
+        Project structure
       
     </span>
   </a>
@@ -577,10 +577,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#project-structure-overview" class="md-nav__link">
+  <a href="#score-some-html" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Project Structure Overview
+        Score some HTML
       
     </span>
   </a>
@@ -588,60 +588,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#usage-examples" class="md-nav__link">
+  <a href="#run-the-loop" class="md-nav__link">
     <span class="md-ellipsis">
       
-        💡 Usage Examples
+        Run the loop
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="💡 Usage Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#example-1-simple-design-generation-using-agent_designerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 1: Simple Design Generation (Using agent_designer.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-2-iterative-refinement-loop-using-mainpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 2: Iterative Refinement Loop (Using main.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-3-evaluating-design-quality-using-metricspy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 3: Evaluating Design Quality (Using metrics.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
+  <a href="#use-the-environment-directly" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📚 Next Steps
+        Use the environment directly
       
     </span>
   </a>
@@ -799,10 +760,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
+  <a href="#project-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prerequisites
+        Project structure
       
     </span>
   </a>
@@ -810,10 +771,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#project-structure-overview" class="md-nav__link">
+  <a href="#score-some-html" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Project Structure Overview
+        Score some HTML
       
     </span>
   </a>
@@ -821,60 +782,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#usage-examples" class="md-nav__link">
+  <a href="#run-the-loop" class="md-nav__link">
     <span class="md-ellipsis">
       
-        💡 Usage Examples
+        Run the loop
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="💡 Usage Examples">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#example-1-simple-design-generation-using-agent_designerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 1: Simple Design Generation (Using agent_designer.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-2-iterative-refinement-loop-using-mainpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 2: Iterative Refinement Loop (Using main.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#example-3-evaluating-design-quality-using-metricspy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example 3: Evaluating Design Quality (Using metrics.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
+  <a href="#use-the-environment-directly" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📚 Next Steps
+        Use the environment directly
       
     </span>
   </a>
@@ -901,108 +823,57 @@
   
 
 
-<h1 id="designloop-ai-quick-start-guide">🚀 DesignLoop AI Quick Start Guide<a class="headerlink" href="#designloop-ai-quick-start-guide" title="Permanent link">&para;</a></h1>
-<p>Welcome to DesignLoop AI! This guide will get you up and running quickly with our powerful design automation toolkit.</p>
-<p>DesignLoop AI allows you to define, iterate, and evaluate design processes using intelligent agents.</p>
-<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
-<p>Ensure you have Python installed (3.8+ recommended).</p>
-<p>Install the package:</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>design_loop_ai
-</code></pre></div>
-<h2 id="project-structure-overview">Project Structure Overview<a class="headerlink" href="#project-structure-overview" title="Permanent link">&para;</a></h2>
-<p>The core components of the library are:</p>
+<h1 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
+<p>Complete <a href="../installation/">Installation</a> first. All commands run from the root of the checkout.</p>
+<h2 id="project-structure">Project structure<a class="headerlink" href="#project-structure" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>agent_designer.py</code>: Contains the logic for defining and managing AI agents.</li>
-<li><code>main.py</code>: The primary entry point for running design loops.</li>
-<li><code>metrics.py</code>: Tools for evaluating the quality and performance of generated designs.</li>
-<li><code>tests/</code>: Contains unit tests.</li>
+<li><code>metrics.py</code>: five scoring functions that read an HTML string.</li>
+<li><code>agent_designer.py</code>: <code>DesignIterationEnvironment</code> (the spec and the metrics history) and <code>DesignAgent</code> (<code>observe</code>, <code>think</code>, <code>act</code>).</li>
+<li><code>main.py</code>: the iteration loop, <code>run_iteration_loop</code>.</li>
+<li><code>examples/</code>: <code>spec_initial.json</code>, and one recorded run (<code>iteration_N.html</code>, <code>metrics_history.json</code>).</li>
+<li><code>tests/</code>: pytest tests.</li>
 </ul>
-<hr />
-<h2 id="usage-examples">💡 Usage Examples<a class="headerlink" href="#usage-examples" title="Permanent link">&para;</a></h2>
-<p>Here are three practical examples demonstrating how to use the core functionalities of DesignLoop AI.</p>
-<h3 id="example-1-simple-design-generation-using-agent_designerpy">Example 1: Simple Design Generation (Using <code>agent_designer.py</code>)<a class="headerlink" href="#example-1-simple-design-generation-using-agent_designerpy" title="Permanent link">&para;</a></h3>
-<p>This example shows how to instantiate a basic agent and prompt it to generate a concept based on a simple requirement.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># example_1_generation.py</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">design_loop_ai.agent_designer</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentDesigner</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># 1. Initialize the Agent Designer</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">designer</span> <span class="o">=</span> <span class="n">AgentDesigner</span><span class="p">()</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># 2. Define the prompt/goal</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">prompt</span> <span class="o">=</span> <span class="s2">&quot;Design a minimalist landing page for a sustainable coffee brand. Focus on earthy tones.&quot;</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;--- Generating Initial Design Concept ---&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1"># 3. Run the generation process</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">design_output</span> <span class="o">=</span> <span class="n">designer</span><span class="o">.</span><span class="n">generate_design</span><span class="p">(</span><span class="n">prompt</span><span class="o">=</span><span class="n">prompt</span><span class="p">)</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">✅ Design Concept Generated:&quot;</span><span class="p">)</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">design_output</span><span class="p">)</span>
+<h2 id="score-some-html">Score some HTML<a class="headerlink" href="#score-some-html" title="Permanent link">&para;</a></h2>
+<p>This needs only <code>metrics.py</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">metrics</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">calculate_layout_symmetry</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">extract_contrast_ratios</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">extract_dom_depth</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">extract_dom_depth</span><span class="p">(</span><span class="s2">"&lt;html&gt;&lt;body&gt;&lt;div&gt;&lt;div&gt;&lt;p&gt;Hello&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;"</span><span class="p">))</span>  <span class="c1"># 6</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">html</span> <span class="o">=</span> <span class="s1">'&lt;div style="background-color: #FFFFFF; color: #000000;"&gt;High contrast&lt;/div&gt;'</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">extract_contrast_ratios</span><span class="p">(</span><span class="n">html</span><span class="p">))</span>   <span class="c1"># {'element_0_text_bg': 21.0}</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">three</span> <span class="o">=</span> <span class="s2">"""&lt;div class="container"&gt;</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="s2">  &lt;div style="flex: 1"&gt;A&lt;/div&gt;&lt;div style="flex: 1"&gt;B&lt;/div&gt;&lt;div style="flex: 1"&gt;C&lt;/div&gt;</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="s2">&lt;/div&gt;"""</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">calculate_layout_symmetry</span><span class="p">(</span><span class="n">three</span><span class="p">))</span>  <span class="c1"># 1.0</span>
 </code></pre></div>
-<h3 id="example-2-iterative-refinement-loop-using-mainpy">Example 2: Iterative Refinement Loop (Using <code>main.py</code>)<a class="headerlink" href="#example-2-iterative-refinement-loop-using-mainpy" title="Permanent link">&para;</a></h3>
-<p>This demonstrates the core strength of DesignLoop: iterative improvement. We start with a concept and ask the agent to refine it based on specific feedback.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># example_2_iteration.py</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">design_loop_ai.main</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_design_loop</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Define the initial state and the refinement steps</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">initial_prompt</span> <span class="o">=</span> <span class="s2">&quot;A dark-mode dashboard for a productivity app.&quot;</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">refinement_steps</span> <span class="o">=</span> <span class="p">[</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="s2">&quot;Increase the contrast ratio for better accessibility.&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="s2">&quot;Incorporate subtle animations on hover states.&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="s2">&quot;Simplify the navigation bar to only three icons.&quot;</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">]</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;--- Starting Iterative Design Loop ---&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="c1"># Run the loop, passing the initial prompt and the sequence of feedback</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">final_design</span> <span class="o">=</span> <span class="n">run_design_loop</span><span class="p">(</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">initial_prompt</span><span class="o">=</span><span class="n">initial_prompt</span><span class="p">,</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="n">feedback_sequence</span><span class="o">=</span><span class="n">refinement_steps</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="p">)</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">✨ Final Refined Design:&quot;</span><span class="p">)</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">final_design</span><span class="p">)</span>
+<p>Contrast is the WCAG 2.1 ratio from gamma-corrected relative luminance, 1.0 to 21.0. Symmetry is 0.0 to 1.0, from the variance of the regions' flex or height proportions.</p>
+<h2 id="run-the-loop">Run the loop<a class="headerlink" href="#run-the-loop" title="Permanent link">&para;</a></h2>
+<p>After the <code>sources/</code> step:</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>main.py
 </code></pre></div>
-<h3 id="example-3-evaluating-design-quality-using-metricspy">Example 3: Evaluating Design Quality (Using <code>metrics.py</code>)<a class="headerlink" href="#example-3-evaluating-design-quality-using-metricspy" title="Permanent link">&para;</a></h3>
-<p>Once you have a design (or a set of designs), you need to know if it's good. This example uses the <code>metrics</code> module to score the output against predefined criteria.</p>
-<p><em>(Assume <code>design_output_json</code> is the structured output from a previous step)</em></p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># example_3_evaluation.py</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">design_loop_ai.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">DesignEvaluator</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># Mock design output (in a real scenario, this comes from agent_designer)</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">design_output_json</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="s2">&quot;layout&quot;</span><span class="p">:</span> <span class="s2">&quot;Grid-based&quot;</span><span class="p">,</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="s2">&quot;color_palette&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;#333333&quot;</span><span class="p">,</span> <span class="s2">&quot;#F5F5DC&quot;</span><span class="p">],</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="s2">&quot;usability_score&quot;</span><span class="p">:</span> <span class="mf">0.75</span><span class="p">,</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="s2">&quot;complexity&quot;</span><span class="p">:</span> <span class="s2">&quot;Low&quot;</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="p">}</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="c1"># 1. Initialize the Evaluator</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">evaluator</span> <span class="o">=</span> <span class="n">DesignEvaluator</span><span class="p">()</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="c1"># 2. Define evaluation criteria (e.g., target accessibility score)</span>
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="n">criteria</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="s2">&quot;min_usability_score&quot;</span><span class="p">:</span> <span class="mf">0.80</span><span class="p">,</span>
-<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="s2">&quot;max_complexity&quot;</span><span class="p">:</span> <span class="s2">&quot;Medium&quot;</span>
-<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="p">}</span>
-<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>
-<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="c1"># 3. Run the evaluation</span>
-<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="n">evaluation_report</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span>
-<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>    <span class="n">design_data</span><span class="o">=</span><span class="n">design_output_json</span><span class="p">,</span>
-<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>    <span class="n">criteria</span><span class="o">=</span><span class="n">criteria</span>
-<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="p">)</span>
-<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>
-<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;--- Design Evaluation Report ---&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Overall Score: </span><span class="si">{</span><span class="n">evaluation_report</span><span class="p">[</span><span class="s1">&#39;overall_score&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Detailed Feedback:&quot;</span><span class="p">)</span>
-<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="k">for</span> <span class="n">metric</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">evaluation_report</span><span class="p">[</span><span class="s1">&#39;details&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  - </span><span class="si">{</span><span class="n">metric</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">result</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<p>It runs 10 iterations from <code>examples/spec_initial.json</code>, logs one line of metrics per iteration, and overwrites <code>examples/iteration_0.html</code> to <code>iteration_9.html</code> and <code>examples/metrics_history.json</code>, which are the recorded run. Copy or commit them first if you want to keep them. <code>run_iteration_loop(num_iterations=7, spec_path=...)</code> in <code>main.py</code> takes 5 to 10 iterations.</p>
+<h2 id="use-the-environment-directly">Use the environment directly<a class="headerlink" href="#use-the-environment-directly" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">agent_designer</span><span class="w"> </span><span class="kn">import</span> <span class="n">DesignIterationEnvironment</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">env</span> <span class="o">=</span> <span class="n">DesignIterationEnvironment</span><span class="p">()</span>            <span class="c1"># default spec with weak contrast and layout</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">env</span><span class="o">.</span><span class="n">apply_spec_modifications</span><span class="p">({</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="s2">"colors"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"header"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"#000000"</span><span class="p">]},</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="s2">"layout_regions"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"header_height_percent"</span><span class="p">:</span> <span class="mi">15</span><span class="p">},</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">})</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">env</span><span class="o">.</span><span class="n">record_iteration</span><span class="p">({</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="s2">"accessibility_score"</span><span class="p">:</span> <span class="mf">65.0</span><span class="p">,</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="s2">"layout_symmetry"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="s2">"dom_depth"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="s2">"contrast_ratios"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"header_text_bg"</span><span class="p">:</span> <span class="mf">12.5</span><span class="p">},</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="s2">"avg_contrast_ratio"</span><span class="p">:</span> <span class="mf">12.5</span><span class="p">,</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="p">})</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">metrics_history</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="next-steps">📚 Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
-<ol>
-<li><strong>Dive Deeper:</strong> Explore <code>agent_designer.py</code> to customize agent personalities and toolsets.</li>
-<li><strong>Tune Metrics:</strong> Modify the scoring functions in <code>metrics.py</code> to match your specific design quality standards.</li>
-<li><strong>Advanced Loops:</strong> Experiment with complex feedback loops in <code>main.py</code> where the agent can self-correct based on metric scores.</li>
-</ol>
 
 
 

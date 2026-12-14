@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Self-improving agent using visual feedback for automated design.">
+        <meta name="description" content="A loop that scores a web page's HTML for contrast, layout balance and accessibility, and edits a design spec by fixed rules.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#architecture-designloop-ai" class="md-skip">
+        <a href="#architecture" class="md-skip">
           Skip to content
         </a>
       
@@ -599,7 +599,7 @@
   <a href="#module-relationships" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Relationships
+        Module relationships
       
     </span>
   </a>
@@ -607,15 +607,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#module-descriptions" class="md-nav__link">
+  <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Descriptions
+        Modules
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Module Descriptions">
+    <nav class="md-nav" aria-label="Modules">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -652,10 +652,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests__init__py" class="md-nav__link">
+  <a href="#design_agentpy-and-iterative_designpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        tests/__init__.py
+        design_agent.py and iterative_design.py
       
     </span>
   </a>
@@ -668,10 +668,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-flow-explanation" class="md-nav__link">
+  <a href="#data-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data Flow Explanation
+        Data flow
       
     </span>
   </a>
@@ -797,7 +797,7 @@
   <a href="#module-relationships" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Relationships
+        Module relationships
       
     </span>
   </a>
@@ -805,15 +805,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#module-descriptions" class="md-nav__link">
+  <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Descriptions
+        Modules
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Module Descriptions">
+    <nav class="md-nav" aria-label="Modules">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -850,10 +850,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tests__init__py" class="md-nav__link">
+  <a href="#design_agentpy-and-iterative_designpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        tests/__init__.py
+        design_agent.py and iterative_design.py
       
     </span>
   </a>
@@ -866,10 +866,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-flow-explanation" class="md-nav__link">
+  <a href="#data-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Data Flow Explanation
+        Data flow
       
     </span>
   </a>
@@ -896,38 +896,36 @@
   
 
 
-<h1 id="architecture-designloop-ai">Architecture: DesignLoop AI<a class="headerlink" href="#architecture-designloop-ai" title="Permanent link">&para;</a></h1>
-<p>DesignLoop AI is a sophisticated, modular system designed to automate and optimize the design process through intelligent agent orchestration. The architecture is built around a core loop where specialized AI agents are designed, executed, and evaluated against predefined metrics. This structure allows for iterative refinement, enabling the system to learn and improve its design outputs autonomously.</p>
-<h2 id="module-relationships">Module Relationships<a class="headerlink" href="#module-relationships" title="Permanent link">&para;</a></h2>
-<p>The following diagram illustrates the dependencies and interactions between the core components of DesignLoop AI.</p>
+<h1 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h1>
+<p>The code is a fixed-rule loop over a design spec. There are no learned models, no image input and no language model: the "feedback" is five scores computed from HTML text.</p>
+<p><img alt="The design loop: a JSON spec is rendered to HTML, measured on the HTML text, and three fixed rules edit the spec." src="../assets/figures/loop-light.svg" /></p>
+<h2 id="module-relationships">Module relationships<a class="headerlink" href="#module-relationships" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>graph TD
-    A[main.py] --&gt; B(agent_designer.py);
-    A --&gt; C(metrics.py);
-    B --&gt; D{Agent Instances};
-    D --&gt; A;
-    C --&gt; A;
-    subgraph Testing
-        E[tests/__init__.py] --&gt; A;
-        E --&gt; B;
-        E --&gt; C;
-    end</code></pre>
-<h2 id="module-descriptions">Module Descriptions<a class="headerlink" href="#module-descriptions" title="Permanent link">&para;</a></h2>
+    M[main.py] --&gt; A[agent_designer.py]
+    A --&gt; X[metrics.py]
+    A --&gt; G["sources/0c16ae7e/html_generator.py (not in this repository)"]</code></pre>
+<h2 id="modules">Modules<a class="headerlink" href="#modules" title="Permanent link">&para;</a></h2>
 <h3 id="mainpy"><code>main.py</code><a class="headerlink" href="#mainpy" title="Permanent link">&para;</a></h3>
-<p>This serves as the primary entry point and orchestrator of the entire DesignLoop AI system. It manages the overall workflow: initializing the design process, invoking the <code>agent_designer</code> to create or modify agents, running the agents, and finally utilizing <code>metrics.py</code> to evaluate the results. It acts as the central control plane.</p>
+<p><code>run_iteration_loop(num_iterations=7, spec_path="examples/spec_initial.json")</code> loads the spec, renders iteration 0, and then repeats observe, think, act for 5 to 10 iterations. It writes <code>examples/iteration_N.html</code> and <code>examples/metrics_history.json</code>, and reports success when at least two metrics improved by 10 percent or more.</p>
 <h3 id="agent_designerpy"><code>agent_designer.py</code><a class="headerlink" href="#agent_designerpy" title="Permanent link">&para;</a></h3>
-<p>This module is responsible for the creation, configuration, and management of the AI agents. It encapsulates the logic for defining agent roles, setting up their operational parameters, and potentially implementing meta-level design decisions (e.g., deciding which agent is best suited for a specific sub-task). It generates the executable agent instances.</p>
+<ul>
+<li><code>DesignIterationEnvironment</code> holds the spec (layout percentages and one hex colour per region), validates changes to it, and keeps the metrics history.</li>
+<li><code>DesignAgent.observe(html_str)</code> computes the metrics from HTML.</li>
+<li><code>DesignAgent.think()</code> applies the fixed rules: layout symmetry below 0.9 moves the layout percentages 5 points toward their mean; average contrast below 4.5 moves colours toward black or white; an accessibility score below 70 repeats the contrast step, balances the layout, or lightens the colours with an unseeded random jitter.</li>
+<li><code>DesignAgent.act(modifications, env)</code> applies the changes to the spec and renders new HTML.</li>
+</ul>
+<p>Rendering uses <code>generate_html_structure</code> and <code>generate_css</code> from <code>html_generator</code>, which come from the <code>sources/0c16ae7e/</code> folder described in <a href="../getting-started/installation/">Installation</a>.</p>
 <h3 id="metricspy"><code>metrics.py</code><a class="headerlink" href="#metricspy" title="Permanent link">&para;</a></h3>
-<p>This module is dedicated to evaluation. It houses the logic for defining, calculating, and reporting on the performance of the generated designs or the outputs of the agents. It provides quantitative feedback to the system, which is crucial for the iterative improvement loop managed by <code>main.py</code>.</p>
-<h3 id="tests__init__py"><code>tests/__init__.py</code><a class="headerlink" href="#tests__init__py" title="Permanent link">&para;</a></h3>
-<p>This directory contains the unit and integration tests for all other modules. It ensures the robustness and correctness of the agent design logic, the metric calculations, and the overall system flow before deployment or execution.</p>
-<h2 id="data-flow-explanation">Data Flow Explanation<a class="headerlink" href="#data-flow-explanation" title="Permanent link">&para;</a></h2>
-<p>The data flow in DesignLoop AI follows a clear, iterative cycle:</p>
+<p>Five deterministic functions of an HTML string: <code>extract_dom_depth</code>, <code>extract_contrast_ratios</code>, <code>calculate_layout_symmetry</code>, <code>calculate_accessibility_score</code> and <code>extract_responsive_breakpoints</code>.</p>
+<h3 id="design_agentpy-and-iterative_designpy"><code>design_agent.py</code> and <code>iterative_design.py</code><a class="headerlink" href="#design_agentpy-and-iterative_designpy" title="Permanent link">&para;</a></h3>
+<p>These import a <code>ReasoningAgent</code> from a module named <code>agent</code> and a module named <code>project_types</code>, neither of which is in the repository, so they cannot be imported here. <code>iterative_design.py</code> is an image-driven variant (<code>improve_design(image_path, ...)</code>).</p>
+<h2 id="data-flow">Data flow<a class="headerlink" href="#data-flow" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Initialization (<code>main.py</code>):</strong> The process begins in <code>main.py</code>, which receives the initial design goal or problem statement.</li>
-<li><strong>Agent Generation (<code>main.py</code> $\rightarrow$ <code>agent_designer.py</code>):</strong> <code>main.py</code> passes the goal to <code>agent_designer.py</code>. The designer module processes this input to construct and configure one or more specialized AI agents.</li>
-<li><strong>Execution (Internal to Agents):</strong> The configured agents are executed (this execution step is abstracted but driven by the configuration from <code>agent_designer.py</code>).</li>
-<li><strong>Evaluation (<code>main.py</code> $\rightarrow$ <code>metrics.py</code>):</strong> Once the agents produce an output or a set of results, <code>main.py</code> passes these results to <code>metrics.py</code>. The metrics module calculates scores, identifies weaknesses, and generates a performance report.</li>
-<li><strong>Feedback Loop (<code>metrics.py</code> $\rightarrow$ <code>main.py</code> $\rightarrow$ <code>agent_designer.py</code>):</strong> The performance report from <code>metrics.py</code> is returned to <code>main.py</code>. <code>main.py</code> uses this feedback to inform the next iteration, potentially instructing <code>agent_designer.py</code> to modify the agents' parameters, change their roles, or initiate a completely new design cycle, thus closing the loop.</li>
+<li><code>main.py</code> loads the spec and renders the baseline HTML.</li>
+<li><code>observe</code> scores the HTML with <code>metrics.py</code>.</li>
+<li><code>think</code> reads those scores and proposes spec changes by the rules above.</li>
+<li><code>act</code> applies the changes and renders the next HTML.</li>
+<li>The scores are recorded, and the loop repeats.</li>
 </ol>
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Self-improving agent using visual feedback for automated design.">
+        <meta name="description" content="A loop that scores a web page's HTML for contrast, layout balance and accessibility, and edits a design spec by fixed rules.">
       
       
         <meta name="author" content="Andrew Young">
@@ -538,21 +538,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#from-pypi" class="md-nav__link">
+  <a href="#the-sources-folder" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From PyPI
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#from-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        From Source
+        The sources/ folder
       
     </span>
   </a>
@@ -749,21 +738,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#from-pypi" class="md-nav__link">
+  <a href="#the-sources-folder" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From PyPI
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#from-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        From Source
+        The sources/ folder
       
     </span>
   </a>
@@ -802,19 +780,24 @@
 
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
-<h2 id="from-pypi">From PyPI<a class="headerlink" href="#from-pypi" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>design-loop-ai
+<p>The repository is not on PyPI, and the code is a set of top-level modules (<code>metrics</code>, <code>agent_designer</code>, <code>main</code>), not a package. Clone it and run Python from the checkout. The only dependency is BeautifulSoup.</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Automate-Capture/design-loop-ai.git
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>design-loop-ai
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pip<span class="w"> </span>install<span class="w"> </span>beautifulsoup4
 </code></pre></div>
-<h2 id="from-source">From Source<a class="headerlink" href="#from-source" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Automate-Capture/design-loop-ai.git
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>design-loop-ai
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+<p><code>metrics.py</code> needs nothing else.</p>
+<h2 id="the-sources-folder">The <code>sources/</code> folder<a class="headerlink" href="#the-sources-folder" title="Permanent link">&para;</a></h2>
+<p><code>agent_designer.py</code> and <code>main.py</code> import <code>html_generator</code> from <code>sources/0c16ae7e/</code> when they load. That folder is not in this repository, so without it they fail with <code>ModuleNotFoundError</code>. It holds <code>html_generator.py</code>, <code>output_writer.py</code> and <code>types.py</code>. The <a href="https://github.com/Automate-Capture/design2web">design2web</a> repository has files with those names. With a design2web checkout next to this one:</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>sources/0c16ae7e
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cp<span class="w"> </span>../design2web/html_generator.py<span class="w"> </span>../design2web/output_writer.py<span class="w"> </span>../design2web/types.py<span class="w"> </span>sources/0c16ae7e/
 </code></pre></div>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Python &gt;= 3.10</li>
-<li>Dependencies: agent_designer, bs4, html, html_generator, importlib, metrics</li>
+<li>Python 3.10 or newer</li>
+<li><code>beautifulsoup4</code> (version 4.12 or newer)</li>
+<li>For development: <code>pytest</code>. Part of the test suite no longer matches the code (see <a href="../../contributing/">Contributing</a>).</li>
 </ul>
+<p><code>design_agent.py</code> and <code>iterative_design.py</code> import a <code>ReasoningAgent</code> from a module named <code>agent</code> and a module named <code>project_types</code>. Neither is in the repository, so those two files cannot be imported here.</p>
 
 
 
