@@ -1,44 +1,39 @@
-# Research Background: Self-Improving Design Agent with Visual Feedback Loop
+# Research
 
-## 1. Research Problem Addressed
+## Question
 
-The current landscape of digital product design is characterized by a high degree of manual iteration, a bottleneck that significantly slows down the design-to-implementation lifecycle. While generative AI tools have made inroads into initial ideation and rapid prototyping (e.g., text-to-image, text-to-code), they primarily function as sophisticated assistants rather than autonomous agents capable of end-to-end, self-correcting design cycles.
+Can a design be improved by a loop that measures the page and edits the design by rule? DesignLoop AI tests the smallest version of that: a spec of layout percentages and colours is rendered to HTML, scored for contrast, layout symmetry and accessibility, and edited by three fixed rules.
 
-The core research problem addressed by DesignLoop AI is the **lack of a closed-loop, autonomous system capable of iteratively refining a design artifact based on complex, multi-modal visual feedback.** Existing generative models often require explicit, discrete prompts for each refinement step (e.g., "Change the color to blue," "Make the button larger"). This sequential prompting approach fails to capture the nuanced, holistic feedback inherent in the design process—such as aesthetic coherence, usability flow, or adherence to complex design system constraints—which typically requires a human designer's continuous, intuitive judgment.
+## What the code is
 
-DesignLoop AI aims to bridge this gap by creating an agent that can:
-1. Generate an initial design based on high-level goals.
-2. Evaluate the output against a set of predefined or learned criteria (the "feedback loop").
-3. Automatically generate and execute modifications to improve the design quality without constant human intervention.
+- The state is the HTML text of the page, not a screenshot. No image is read by the main loop.
+- The "feedback" is five scoring functions in `metrics.py` (see the [API reference](reference.md)).
+- The "policy" is the set of fixed rules in `DesignAgent.think`. It does not learn, and it uses no reinforcement learning, language model or diffusion model.
+- Rendering comes from `html_generator`, which is not in this repository (see [Installation](getting-started/installation.md)).
 
-## 2. Related Work and Existing Approaches
+## What was measured
 
-The field of AI-assisted design draws from several intersecting areas: Generative AI, Reinforcement Learning (RL), and Human-Computer Interaction (HCI).
+One recorded run of 10 iterations, in `examples/metrics_history.json`, started from `examples/spec_initial.json`:
 
-**Generative Design and Prototyping:** Tools like Midjourney, DALL-E, and specialized platforms such as v0.dev and Figma AI represent the state-of-the-art in *initial* generation. These models excel at translating natural language into visual assets or code snippets. However, they are fundamentally *open-loop* systems; they produce an output and wait for the next prompt.
+| Metric | Iteration 0 | Iteration 9 |
+|---|---|---|
+| Layout symmetry | 0.819 | 0.916 |
+| Average contrast ratio | 10.71 | 18.39 |
+| Accessibility score | 48 | 48 |
 
-**AI Agents and Autonomous Systems:** Research in autonomous agents, particularly those leveraging Large Language Models (LLMs) for planning and execution (e.g., AutoGPT, BabyAGI), demonstrates capability in complex task decomposition. When applied to design, these agents can manage workflows (e.g., "Design a landing page for X"), but their feedback mechanisms are typically text-based (e.g., "The CTA is weak") and lack the necessary visual grounding to perform sophisticated visual edits.
+The accessibility score did not improve (it dipped to 45 in between). The starting contrast was already above the 4.5 threshold, so the rise in contrast does not mean a better page. Symmetry and contrast are proxies computed from the HTML text; no person or model judged the pages.
 
-**Reinforcement Learning in Design:** Early work in RL has explored optimizing design parameters (e.g., optimizing layout for click-through rates). However, these approaches often rely on quantifiable, discrete metrics (e.g., conversion rate, time-on-page) derived from simulated user data, rather than the subjective, high-dimensional visual feedback required for aesthetic and usability refinement in the design phase itself.
+## What was not measured
 
-**The Gap:** Existing approaches are either highly creative but lack iterative control (Generative AI) or highly controlled but lack creative autonomy (Traditional RL). There is a significant gap in systems that can *visually* interpret the shortcomings of a design and *autonomously* apply complex, multi-step visual transformations to resolve those shortcomings.
+- No comparison with a random edit or a hand-tuned design.
+- No second spec, no repeated runs with a recorded spread (the jitter is unseeded, so runs differ).
+- No claim about visual quality, usability or generalisation to other pages.
+- No visual feedback of any kind: nothing reads a rendered image.
 
-## 3. Advancement of the Field
+## Related ideas
 
-DesignLoop AI advances the field by operationalizing a **closed-loop, visual feedback mechanism** within an autonomous design agent framework. This implementation moves beyond simple prompt-response cycles to establish a genuine iterative refinement process.
+Generative tools such as text-to-image models and text-to-code assistants, and agent frameworks, are the context in which this experiment was written. This repository does not compare against any of them.
 
-Specifically, this work contributes by:
+## Reference
 
-*   **Integrating Visual Grounding with Iterative Planning:** Unlike text-only agents, DesignLoop AI uses visual representations (e.g., DOM structure, rendered UI) as the primary state space. The feedback mechanism is designed to interpret visual discrepancies (e.g., poor visual hierarchy, inconsistent spacing) and translate them into actionable, low-level design modifications.
-*   **Demonstrating Self-Correction in Design Space:** The system demonstrates the capacity for self-correction—the ability to identify a deviation from a desired state and autonomously execute the necessary steps to move closer to that state, mimicking the cognitive loop of an experienced designer.
-*   **Architectural Blueprint for Autonomous Design:** The resulting architecture provides a proof-of-concept blueprint for future research into fully autonomous creative systems, moving the paradigm from "AI as a tool" to "AI as a designer."
-
-While the current implementation is a technically robust R&D artifact demonstrating agent capability, its primary contribution lies in validating the *feasibility* of the closed-loop design paradigm, rather than achieving immediate commercial scalability.
-
-## References
-
-[1] Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., ... & Bengio, Y. (2014). Generative Adversarial Nets. *Advances in Neural Information Processing Systems (NIPS)*.
-[2] Sutton, R. S., & Barto, A. G. (2018). *Reinforcement Learning: An Introduction* (2nd ed.). MIT Press.
-[3] OpenAI. (n.d.). *v0.dev Documentation*. Retrieved from [Specific URL for v0.dev/documentation] (Used to benchmark current text-to-UI capabilities).
-[4] Microsoft. (n.d.). *Figma AI Features Overview*. Retrieved from [Specific URL for Figma AI documentation] (Used to benchmark current integrated design assistance).
-[5] Yao, S., et al. (2023). *LLM-Powered Agents for Complex Task Execution*. Proceedings of the ACM Conference on Intelligent Systems. (Used to benchmark general agent planning capabilities).
+[1] Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville, A., & Bengio, Y. (2014). Generative Adversarial Nets. *Advances in Neural Information Processing Systems 27*.

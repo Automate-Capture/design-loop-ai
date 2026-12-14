@@ -1,6 +1,6 @@
 site_name: DesignLoop AI
 site_url: https://automate-capture.github.io/design-loop-ai/
-site_description: "Self-improving agent using visual feedback for automated design."
+site_description: "A loop that scores a web page's HTML for contrast, layout balance and accessibility, and edits a design spec by fixed rules."
 site_author: Andrew Young
 repo_url: https://github.com/Automate-Capture/design-loop-ai
 repo_name: Automate-Capture/design-loop-ai

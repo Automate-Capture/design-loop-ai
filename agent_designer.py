@@ -1,7 +1,8 @@
-"""Agent designer module for self-improving design system.
+"""Design spec environment and rule-based agent.
 
-This module implements the DesignAgent and DesignIterationEnvironment classes that work
-together to enable autonomous design improvement through iterative reasoning and visual analysis.
+This module implements the DesignAgent and DesignIterationEnvironment classes. The agent
+scores the HTML of a rendered spec (observe), edits the spec by fixed rules (think) and
+renders it again (act). It does not learn and does not read images.
 """
 
 import os

@@ -1,45 +1,45 @@
-# Architecture: DesignLoop AI
+# Architecture
 
-DesignLoop AI is a sophisticated, modular system designed to automate and optimize the design process through intelligent agent orchestration. The architecture is built around a core loop where specialized AI agents are designed, executed, and evaluated against predefined metrics. This structure allows for iterative refinement, enabling the system to learn and improve its design outputs autonomously.
+The code is a fixed-rule loop over a design spec. There are no learned models, no image input and no language model: the "feedback" is five scores computed from HTML text.
 
-## Module Relationships
+![The design loop: a JSON spec is rendered to HTML, measured on the HTML text, and three fixed rules edit the spec.](assets/figures/loop-light.svg)
 
-The following diagram illustrates the dependencies and interactions between the core components of DesignLoop AI.
+## Module relationships
 
 ```mermaid
 graph TD
-    A[main.py] --> B(agent_designer.py);
-    A --> C(metrics.py);
-    B --> D{Agent Instances};
-    D --> A;
-    C --> A;
-    subgraph Testing
-        E[tests/__init__.py] --> A;
-        E --> B;
-        E --> C;
-    end
+    M[main.py] --> A[agent_designer.py]
+    A --> X[metrics.py]
+    A --> G["sources/0c16ae7e/html_generator.py (not in this repository)"]
 ```
 
-## Module Descriptions
+## Modules
 
 ### `main.py`
-This serves as the primary entry point and orchestrator of the entire DesignLoop AI system. It manages the overall workflow: initializing the design process, invoking the `agent_designer` to create or modify agents, running the agents, and finally utilizing `metrics.py` to evaluate the results. It acts as the central control plane.
+
+`run_iteration_loop(num_iterations=7, spec_path="examples/spec_initial.json")` loads the spec, renders iteration 0, and then repeats observe, think, act for 5 to 10 iterations. It writes `examples/iteration_N.html` and `examples/metrics_history.json`, and reports success when at least two metrics improved by 10 percent or more.
 
 ### `agent_designer.py`
-This module is responsible for the creation, configuration, and management of the AI agents. It encapsulates the logic for defining agent roles, setting up their operational parameters, and potentially implementing meta-level design decisions (e.g., deciding which agent is best suited for a specific sub-task). It generates the executable agent instances.
+
+- `DesignIterationEnvironment` holds the spec (layout percentages and one hex colour per region), validates changes to it, and keeps the metrics history.
+- `DesignAgent.observe(html_str)` computes the metrics from HTML.
+- `DesignAgent.think()` applies the fixed rules: layout symmetry below 0.9 moves the layout percentages 5 points toward their mean; average contrast below 4.5 moves colours toward black or white; an accessibility score below 70 repeats the contrast step, balances the layout, or lightens the colours with an unseeded random jitter.
+- `DesignAgent.act(modifications, env)` applies the changes to the spec and renders new HTML.
+
+Rendering uses `generate_html_structure` and `generate_css` from `html_generator`, which come from the `sources/0c16ae7e/` folder described in [Installation](getting-started/installation.md).
 
 ### `metrics.py`
-This module is dedicated to evaluation. It houses the logic for defining, calculating, and reporting on the performance of the generated designs or the outputs of the agents. It provides quantitative feedback to the system, which is crucial for the iterative improvement loop managed by `main.py`.
 
-### `tests/__init__.py`
-This directory contains the unit and integration tests for all other modules. It ensures the robustness and correctness of the agent design logic, the metric calculations, and the overall system flow before deployment or execution.
+Five deterministic functions of an HTML string: `extract_dom_depth`, `extract_contrast_ratios`, `calculate_layout_symmetry`, `calculate_accessibility_score` and `extract_responsive_breakpoints`.
 
-## Data Flow Explanation
+### `design_agent.py` and `iterative_design.py`
 
-The data flow in DesignLoop AI follows a clear, iterative cycle:
+These import a `ReasoningAgent` from a module named `agent` and a module named `project_types`, neither of which is in the repository, so they cannot be imported here. `iterative_design.py` is an image-driven variant (`improve_design(image_path, ...)`).
 
-1. **Initialization (`main.py`):** The process begins in `main.py`, which receives the initial design goal or problem statement.
-2. **Agent Generation (`main.py` $\rightarrow$ `agent_designer.py`):** `main.py` passes the goal to `agent_designer.py`. The designer module processes this input to construct and configure one or more specialized AI agents.
-3. **Execution (Internal to Agents):** The configured agents are executed (this execution step is abstracted but driven by the configuration from `agent_designer.py`).
-4. **Evaluation (`main.py` $\rightarrow$ `metrics.py`):** Once the agents produce an output or a set of results, `main.py` passes these results to `metrics.py`. The metrics module calculates scores, identifies weaknesses, and generates a performance report.
-5. **Feedback Loop (`metrics.py` $\rightarrow$ `main.py` $\rightarrow$ `agent_designer.py`):** The performance report from `metrics.py` is returned to `main.py`. `main.py` uses this feedback to inform the next iteration, potentially instructing `agent_designer.py` to modify the agents' parameters, change their roles, or initiate a completely new design cycle, thus closing the loop.
+## Data flow
+
+1. `main.py` loads the spec and renders the baseline HTML.
+2. `observe` scores the HTML with `metrics.py`.
+3. `think` reads those scores and proposes spec changes by the rules above.
+4. `act` applies the changes and renders the next HTML.
+5. The scores are recorded, and the loop repeats.

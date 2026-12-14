@@ -5,14 +5,14 @@ build-backend = "hatchling.build"
 [project]
 name = "design-loop-ai"
 version = "0.1.0"
-description = "Self-improving agent using visual feedback for automated design."
+description = "Scores a web page's HTML for contrast, layout balance and accessibility, and edits a design spec by fixed rules."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
     { name = "Andrew Young", email = "research@automate-capture.com" },
 ]
-keywords = ["AI", "Design", "Reinforcement Learning", "Visual Feedback", "Automation"]
+keywords = ["design", "accessibility", "contrast", "html"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",

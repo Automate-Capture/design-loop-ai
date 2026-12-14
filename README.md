@@ -2,7 +2,7 @@
 
 DesignLoop AI scores a web page's HTML for contrast, layout balance and accessibility, and runs a loop that edits a design spec by fixed rules until those scores move.
 
-**Status.** An experimental implementation, run from a source checkout. The scoring functions in `metrics.py` run on their own. The loop needs a `sources/0c16ae7e/` folder that is not in this repository (see Install). It does not learn and uses no screenshots, despite "visual feedback" in the docs site's research page title; it reads the HTML text. The repository records one 10-iteration run, in `examples/`, and nothing else about how well it works.
+**Status.** An experimental implementation, run from a source checkout. The scoring functions in `metrics.py` run on their own. The loop needs a `sources/0c16ae7e/` folder that is not in this repository (see Install). It does not learn and uses no screenshots; it reads the HTML text. The repository records one 10-iteration run, in `examples/`, and nothing else about how well it works.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
@@ -128,7 +128,7 @@ docs/assets/figures/   the figure above, and src/figures.py that rebuilds it
 
 ### The paper in this repository
 
-`paper/DesignLoop-AI-Young2026.pdf` (source `paper/main.tex`) is the organisation's write-up of this project, not an external paper. This is one of the organisation's experimental implementations; published code alone does not establish independent reproduction or production readiness.
+`paper/DesignLoop-AI-Young2026.pdf` (source `paper/main.tex`) is the organisation's write-up of this project, not an external paper. It was corrected in December 2026 to describe the fixed-rule loop; the first version described a learned, image-driven agent that the code does not contain. This is one of the organisation's experimental implementations; published code alone does not establish independent reproduction or production readiness.
 
 ## Licence
 
